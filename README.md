@@ -1,11 +1,11 @@
 # AgentCut kits
 
-Free Claude Code skills from the [AgentCut](https://www.youtube.com/@AgentCutAI) videos. Each one makes a vertical 3D Short in code.
+Free Claude Code skills from the [AgentCut](https://www.youtube.com/@AgentCutAI) videos. Each one makes a 3D video in code.
 
 | Kit | Makes | Video |
 |---|---|---|
-| [pet-short-kit](pet-short-kit) | A 3D cartoon pet Short with a beagle | https://youtu.be/B4qjBwbgX6A |
-| [what-if-kit](what-if-kit) | A 3D "What if" clip | https://youtu.be/0AWlyfULaVU |
+| [pet-short-kit](pet-short-kit) | A vertical 3D cartoon pet Short with a beagle | https://youtu.be/B4qjBwbgX6A |
+| [what-if-kit](what-if-kit) | A widescreen 3D "What if" clip | https://youtu.be/0AWlyfULaVU |
 
 ## How to use
 
@@ -13,7 +13,7 @@ Free Claude Code skills from the [AgentCut](https://www.youtube.com/@AgentCutAI)
 2. Open Claude Code inside the kit folder you want (`pet-short-kit` or `what-if-kit`).
 3. Paste:
 
-> Read SKILL.md in this folder and follow it. Set up what is missing, ask me before you install anything. Then help me make a new Short about: [YOUR TOPIC]
+> Read SKILL.md in this folder and follow it. Set up what is missing, ask me before you install anything. Then help me make a new video about: [YOUR TOPIC]
 
 You need Claude Code, Google Chrome, Node, ffmpeg and Python. Tested on Windows 11.
 
