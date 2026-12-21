@@ -1,0 +1,22 @@
+# AgentCut kits
+
+Free Claude Code skills from the [AgentCut](https://www.youtube.com/@AgentCutAI) videos. Each one makes a vertical 3D Short in code.
+
+| Kit | Makes | Video |
+|---|---|---|
+| [pet-short-kit](pet-short-kit) | A 3D cartoon pet Short with a beagle | https://youtu.be/B4qjBwbgX6A |
+| [what-if-kit](what-if-kit) | A 3D "What if" clip | https://youtu.be/0AWlyfULaVU |
+
+## How to use
+
+1. Press the green **Code** button, then **Download ZIP**, and unzip it.
+2. Open Claude Code inside the kit folder you want (`pet-short-kit` or `what-if-kit`).
+3. Paste:
+
+> Read SKILL.md in this folder and follow it. Set up what is missing, ask me before you install anything. Then help me make a new Short about: [YOUR TOPIC]
+
+You need Claude Code, Google Chrome, Node, ffmpeg and Python. Tested on Windows 11.
+
+Make your own story and character. Do not re-upload the examples. Code is free to use and change. The pet kit's font is Montserrat (SIL Open Font License).
+
+Stuck? Join the Discord: https://discord.gg/KfZjksNsHv

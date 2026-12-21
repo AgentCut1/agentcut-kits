@@ -1,0 +1,24 @@
+<!doctype html><link rel=icon href="data:,"><style>@font-face{font-family:M;font-weight:700;src:url(fonts/m700.woff2)}@font-face{font-family:M;font-weight:900;src:url(fonts/m900.woff2)}</style><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+import {state,DURATION} from './tl.js'; import {VS,GB,CP} from './shader.js'; import {overlay} from './overlay.js';
+const q=new URLSearchParams(location.search),W=1080,H=1920,SS=+(q.get('ss')||2),RS=+(q.get('rs')||1),w=W*RS,h=H*RS,c=document.getElementById('c');c.width=w;c.height=h;
+const out=Object.assign(document.createElement('canvas'),{width:w,height:h}),o=out.getContext('2d'),ov=Object.assign(document.createElement('canvas'),{width:W,height:H}),og=ov.getContext('2d');
+const g=c.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});g.getExtension('EXT_color_buffer_float');const T0=performance.now();
+const prog=f=>{const p=g.createProgram();for(const[k,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(k);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(h));g.attachShader(p,h);}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))console.error('link',g.getProgramInfoLog(p));return p;};
+const A=prog(GB),B=prog(CP),fb=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,fb);console.log('compile',Math.round(performance.now()-T0),'ms');
+[0,1].forEach(i=>{const t=g.createTexture();g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,t);g.texStorage2D(g.TEXTURE_2D,1,g.RGBA32F,w*SS,h*SS);for(const k of[g.TEXTURE_MIN_FILTER,g.TEXTURE_MAG_FILTER])g.texParameteri(g.TEXTURE_2D,k,g.NEAREST);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0+i,g.TEXTURE_2D,t,0);});
+g.drawBuffers([g.COLOR_ATTACHMENT0,g.COLOR_ATTACHMENT1]);const L={},u=n=>L[n]??(L[n]=g.getUniformLocation(A,n));window.DURATION=DURATION;
+await Promise.all(['700 20px M','900 20px M'].map(f=>document.fonts.load(f)));
+const dogU=(P,harn)=>{g.uniform4fv(u('J'),P.J.flat());g.uniform4f(u('D'),P.r.x,P.r.y,P.r.z,P.r.h);for(const[k,v]of Object.entries({hF:P.f,hU:P.u,hS:P.s,hP:P.H}))g.uniform3fv(u(k),v);
+  g.uniform3fv(u('eC'),P.ears.flatMap(e=>e.c));g.uniform3fv(u('eA'),P.ears.flatMap(e=>e.a));g.uniform3fv(u('eT'),P.ears.flatMap(e=>e.th));for(const[k,v]of Object.entries({blink:P.blink,tongue:P.tongue,harn}))g.uniform1f(u(k),v);};
+const pass=(night,ghost)=>{g.enable(g.SCISSOR_TEST);const N=RS<1?4:16,px=new Float32Array(4);for(let i=0;i<N;i++){const y0=Math.floor(i*h*SS/N);g.scissor(0,y0,w*SS,Math.floor((i+1)*h*SS/N)-y0);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,1,1,g.RGBA,g.FLOAT,px);}g.disable(g.SCISSOR_TEST);
+  g.bindFramebuffer(g.FRAMEBUFFER,null);g.useProgram(B);g.viewport(0,0,w,h);const b=n=>g.getUniformLocation(B,n);g.uniform1i(b('A'),0);g.uniform1i(b('B'),1);g.uniform2f(b('R'),w,h);g.uniform1f(b('SS'),SS);g.uniform1f(b('night'),night);g.uniform1f(b('ghost'),ghost);g.drawArrays(g.TRIANGLES,0,3);const e=g.getError();if(e)console.error('gl',e);};
+const one=(t,al)=>{const S=state(t),P=S.P,U=S.u,bind=()=>{g.bindFramebuffer(g.FRAMEBUFFER,fb);g.useProgram(A);g.viewport(0,0,w*SS,h*SS);};bind();g.uniform2f(u('R'),w*SS,h*SS);dogU(P,U.harn);
+  g.uniform4fv(u('HJ'),S.own?S.own.J.flat():new Float32Array(72));g.uniform4fv(u('P'),S.pr.flat());g.uniform1fv(u('Q'),S.q);g.uniform4fv(u('LS'),U.ls.flat());
+  for(const[k,v]of Object.entries({cP:S.cam.pos,cA:S.cam.at,hhF:S.own?S.own.f:[1,0,0]}))g.uniform3fv(u(k),v);
+  for(const[k,v]of Object.entries({fov:S.cam.fov,food:U.food,roll:U.roll,dam1:U.dam1,dam2:U.dam2,frost:U.frost,glass:U.glass,humOn:S.own?1:0,leashOn:U.leash,nightW:U.night,pbt:U.pbt}))g.uniform1f(u(k),v);
+  pass(U.night*.9,0);o.globalAlpha=al;o.drawImage(c,0,0);
+  if(S.ghost){bind();dogU(S.ghost.P,0);g.uniform1f(u('humOn'),0);g.uniform1f(u('leashOn'),0);g.uniform1f(u('glass'),0);pass(0,1);o.globalAlpha=al*S.ghost.k*.88;o.drawImage(c,0,0);}};
+const sp=t=>{const a=state(t).cam,b=state(t+1/60).cam,n=c=>{const v=c.at.map((x,i)=>x-c.pos[i]),l=Math.hypot(...v);return v.map(x=>x/l)};return Math.hypot(...n(a).map((x,i)=>x-n(b)[i]))*1500*2+Math.hypot(...a.pos.map((x,i)=>x-b.pos[i]))*2*450;}; // rough px per frame
+window.renderAt=(t,clean)=>{const v=sp(t),N=v<45?1:Math.min(20,Math.ceil(v/14));for(let i=0;i<N;i++){one(t+(N>1?(i/N-.5)*.55/30:0),1/(i+1));}o.globalAlpha=1;if(!clean){overlay(og,t,state(t));o.drawImage(ov,0,0,w,h);}return out.toDataURL('image/jpeg',.96).slice(23);};
+window.ready=1;
+</script>
