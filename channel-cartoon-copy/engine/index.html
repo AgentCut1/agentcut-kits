@@ -1,0 +1,10 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><body style="margin:0;background:#000"><canvas id=c></canvas><script type=module>
+const q=new URLSearchParams(location.search),W=+(q.get('w')||1920),H=Math.round(W*9/16),SS=+(q.get('ss')||2),MB=+(q.get('mb')||1),c=document.getElementById('c'),t0=performance.now(),lg=m=>console.log(m,(performance.now()-t0|0)+' ms');
+try{
+const {Engine}=await import('./engine.js');lg('engine module');const {build,frame,DURATION,CUTS}=await import(q.get('shots')||'./shots.js');const {overlay}=await import('./overlay.js');
+const E=new Engine(c,W,H,SS);lg('engine');const S=await build();lg('built');const out=Object.assign(document.createElement('canvas'),{width:W,height:H}),o=out.getContext('2d');window.DURATION=DURATION;
+const side=(t,s)=>{for(const k of CUTS)if((t<k)!==(s<k))return t<k?k-.001:k+.001;return s;};
+window.renderAt=t=>{for(let i=0;i<MB;i++){const s=side(t,t+(MB>1?(i/MB-.5)*.5/24:0)),f=frame(S,s,W/H);E.render(f.scene??S.scene,f.cam,f.L,t);o.globalAlpha=1/(i+1);o.drawImage(c,0,0);}o.globalAlpha=1;overlay(o,t,W,H);return out.toDataURL('image/jpeg',.95).slice(23);};
+window.renderAt(0);lg('first frame');window.ready=1;
+}catch(e){console.log('FATAL',e.stack);}
+</script>
