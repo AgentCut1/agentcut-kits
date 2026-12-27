@@ -1,0 +1,5 @@
+<!doctype html><meta charset=utf8><link rel=icon href="data:,"><style>@font-face{font-family:Pop;src:url(assets/poppins-latin-400-normal.woff2)}body{margin:0;background:#000}</style><script type=module>
+const q=new URLSearchParams(location.search),W=+(q.get('w')||1080),H=+(q.get('h')||1920);
+try{await document.fonts.load('40px Pop');const {draw,DURATION}=await import('./cart2d.js');const c=document.body.appendChild(Object.assign(document.createElement('canvas'),{width:W,height:H})),g=c.getContext('2d');window.DURATION=DURATION;
+window.renderAt=t=>{draw(g,t,W,H,q.get('cap')!=='0');return c.toDataURL('image/jpeg',.95).slice(23);};window.renderAt(0);window.ready=1;}catch(e){console.log('FATAL',e.stack);window.ready=1;window.renderAt=null;}
+</script>
