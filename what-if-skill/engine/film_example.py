@@ -1,0 +1,12 @@
+# The example: 10 shots, about 20 seconds. Copy this file to film_<name>.py for your own film. SHOTS.md explains every word used here.
+END = sect(0, 1)
+S('Ten years ago', HL(seed=3), cam(0, 1.45, 2.8, 6), Y(10, 0, .2, 0, 'stand', 'dead'), push=(1, 1.1))
+S('Something lives', HD(5, seed=5), cam(0, 1.45, 3.2, 7), J_(0, lin(4.0, 2.4, 1.6), 0, 'walk'), push=(1, 1.1))
+S('It is nine feet', HD(5), cam(0, 1.45, 3.2, 7), J_(0, .4, 0), push=(1, 1.1), fx=[(0, 'sub', -8)])
+S('It has no face', HD(4), cm(JCU, H=1.0), J_(0, 0, 0, bust=True, tilt=ez(0, .16, .1, .9)), push=(1, 1.15))
+S('Every night it', HD(6), CU, Y(10, 0, 0, 0, 'stand', 'worry', bust=True), push=(1, 1.12))
+S('But tonight you', HL(seed=8), CU, Y(10, 0, 0, 8, 'stand', 'stern', bust=True), push=(1.05, 1.2))
+S('You hit it in', HL(seed=3), cam(0, 1.45, 2.8, 6), O_(lambda t: jp(t, .42), lambda t: t), hit=(.42,), amp=16, fx=[(.42, 'punch', -3)])
+S('It goes through three', F(seed=5), cam(0, 1.5, 3.2, 7), jfly, amp=12, hit=(.25, .72, 1.18), pan=(-16, 16), fx=[(.25, 'crash', -6), (.72, 'crash', -6), (1.18, 'crash', -4)])
+S('Then it gets up', HD(5), cam(0, 1.45, 3.0, 6), J_(0, .4, 0, pz(dict(PO['stand'], lean=1.15, hL=(-.22, -.55, .35), hR=(.22, -.55, .35), nod=.5), 'stand', .25, .85)), push=(1, 1.1))
+S('And it has a dog', F(seed=8), cam(0, .62, 1.5, 5), Bi(0, 0, 40), push=(1, 1.1))
